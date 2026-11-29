@@ -121,7 +121,7 @@ main>h2,main>p,.banner{background:rgba(255,255,255,.8);backdrop-filter:blur(4px)
 
 /* lite mode (phones, the APK): blur over an animated background is the biggest cost, so use solid panels */
 .lite .card,.lite .top,.lite main>h2,.lite main>p,.lite .banner,.lite .tabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.lite .card{background:rgba(255,255,255,.97)}.lite .top{background:#FAF6FF}.lite .tabs{background:#FFFFFF}.lite main>h2,.lite main>p,.lite .banner{background:rgba(255,255,255,.95)}
+.lite .card:not(.hero){background:rgba(255,255,255,.97)}.lite .top{background:#FAF6FF}.lite .tabs{background:#FFFFFF}.lite main>h2,.lite main>p,.lite .banner{background:rgba(255,255,255,.95)}
 .lite .chip,.lite .brand img{animation:none!important}
 /* in the APK, Android supplies the system-bar padding */
 .inapp .top{padding-top:12px}.inapp .tabs{padding-bottom:6px}
