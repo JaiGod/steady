@@ -11,6 +11,8 @@ import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.ConsoleMessage;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceError;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -25,6 +27,7 @@ public class MainActivity extends Activity {
     private static final String HOME = "https://appassets.androidplatform.net/assets/www/index.html";
     private static final int ROYAL = Color.parseColor("#2E2A6B");
     private WebView web;
+    private FrameLayout root;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +40,32 @@ public class MainActivity extends Activity {
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
 
+        root = new FrameLayout(this);
+        root.setBackgroundColor(ROYAL);
+        buildWebView(loader);
+
+        // Android 15+ draws apps edge-to-edge: pad the page so nothing hides under the status bar,
+        // navigation bar, camera cutout or keyboard.
+        root.setOnApplyWindowInsetsListener((v, in) -> {
+            int l, t, r, b;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                l = i.left; t = i.top; r = i.right; b = i.bottom;
+            } else {
+                l = in.getSystemWindowInsetLeft(); t = in.getSystemWindowInsetTop(); r = in.getSystemWindowInsetRight(); b = in.getSystemWindowInsetBottom();
+            }
+            v.setPadding(l, t, r, b);
+            return in;
+        });
+        setContentView(root);
+        root.requestApplyInsets();
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(HOME);
+    }
+
+    private WebViewAssetLoader lastLoader;
+
+    private void buildWebView(final WebViewAssetLoader loader) {
+        lastLoader = loader;
         web = new WebView(this);
         web.setBackgroundColor(ROYAL);
         WebSettings s = web.getSettings();
@@ -65,6 +94,29 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                Log.i("SteadyJS", "page finished " + url);
+                view.evaluateJavascript("(function(){return 'nodes=' + document.body.querySelectorAll('*').length + ' w=' + innerWidth + ' h=' + innerHeight + ' cls=' + document.documentElement.className;})()", v -> Log.i("SteadyJS", "page check " + v));
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                Log.e("SteadyJS", "load error " + req.getUrl() + " " + err.getErrorCode() + " " + err.getDescription());
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // The page's renderer died (low memory or GPU fault). Rebuild instead of crashing the app.
+                Log.e("SteadyJS", "renderer gone, crashed=" + detail.didCrash());
+                root.removeView(view);
+                view.destroy();
+                web = null;
+                buildWebView(lastLoader);
+                web.loadUrl(HOME);
+                return true;
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
                 if ("appassets.androidplatform.net".equals(u.getHost())) return false;
@@ -73,25 +125,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        // Android 15+ draws apps edge-to-edge: pad the page so nothing hides under the status bar,
-        // navigation bar, camera cutout or keyboard.
-        final FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(ROYAL);
-        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        root.setOnApplyWindowInsetsListener((v, in) -> {
-            int l, t, r, b;
-            if (Build.VERSION.SDK_INT >= 30) {
-                android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-                l = i.left; t = i.top; r = i.right; b = i.bottom;
-            } else {
-                l = in.getSystemWindowInsetLeft(); t = in.getSystemWindowInsetTop(); r = in.getSystemWindowInsetRight(); b = in.getSystemWindowInsetBottom();
-            }
-            v.setPadding(l, t, r, b);
-            return in;
-        });
-        setContentView(root);
-        root.requestApplyInsets();
-        if (savedInstanceState != null) web.restoreState(savedInstanceState); else web.loadUrl(HOME);
+        root.addView(web, 0, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
     }
 
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }   // stops music and animation in background

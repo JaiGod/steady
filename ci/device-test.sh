@@ -18,7 +18,7 @@ adb shell input keyevent KEYCODE_HOME; sleep 2; adb exec-out screencap -p > ci-o
 adb shell am start -n org.steady.app/.MainActivity; sleep 3; adb exec-out screencap -p > ci-out/4-relaunch.png
 timeout 30 adb shell dumpsys audio | grep -iE "AudioPlaybackConfiguration|state:started|usage=USAGE_MEDIA" | head -20 > ci-out/audio-players.txt
 timeout 30 adb shell dumpsys gfxinfo org.steady.app | head -40 > ci-out/gfxinfo.txt
-timeout 30 adb logcat -d | grep -E "SteadyJS|chromium|AndroidRuntime|FATAL" > ci-out/logcat.txt
+timeout 30 adb logcat -d > ci-out/logcat-full.txt; grep -E 'SteadyJS' ci-out/logcat-full.txt; timeout 30 adb logcat -d | grep -E "SteadyJS|chromium|AndroidRuntime|FATAL" > ci-out/logcat.txt
 cat ci-out/audio-players.txt ci-out/gfxinfo.txt | head -40
 grep -E "FATAL|AndroidRuntime" ci-out/logcat.txt && RC=1
 exit $RC
