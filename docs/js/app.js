@@ -118,6 +118,7 @@
   /* ---------- Today ---------- */
   function viewToday() {
     todayTop();
+    if (window.SteadyAudio) main.appendChild(SteadyAudio.card());
     var t0 = today(), st = dstat(t0), prod = ST.productivity(state.tasks, st.focus, t0), lv = ST.levelFor(state.xp), sk = ST.streak(state.stats, t0);
     var R = 54, C = 2 * Math.PI * R, pct = prod.score / 100;
     var ring = h('div', { class: 'ring', role: 'img', 'aria-label': 'Productivity score ' + prod.score + ' out of 100' }), svg = svgEl('svg', { viewBox: '0 0 128 128' });
