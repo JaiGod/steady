@@ -30,6 +30,23 @@
     { id: 'waltz', name: "Minstrel's Waltz", emoji: '🎻', desc: 'A gentle three-beat lute dance', root: 57, scale: 'minor', bpm: 112, steps: 6, barsPer: 1, prog: [0, 3, 4, 0, 5, 3, 4, 0], arp: P.waltz, arpVol: 0.1, arpOct: 1, pad: 0.03, bass: 0.09, bell: 0.03, lead: 0.5, rev: 0.45 },
     { id: 'march', name: 'Royal March', emoji: '🎺', desc: 'Steady and confident, softly', root: 48, scale: 'major', bpm: 100, steps: 8, barsPer: 1, prog: [0, 3, 4, 0], arp: P.march, arpVol: 0.08, arpOct: 1, pad: 0.06, bass: 0.1, bell: 0.03, lead: 0.4, pulse: 0.11, rev: 0.45 },
     { id: 'star', name: 'Starlit Dream', emoji: '✨', desc: 'Floating pads under the night wind', root: 58, scale: 'lydian', bpm: 52, steps: 8, barsPer: 2, prog: [0, 4, 1, 4], arp: P.none, arpVol: 0, arpOct: 1, pad: 0.09, bass: 0.06, bell: 0.18, lead: 0.25, rev: 0.85, wind: 0.05 },
+    { id: 'village', name: 'Pixel Village', emoji: '🕹️', desc: '8-bit town theme, cheerful', chip: 1, root: 55, scale: 'major', bpm: 108, steps: 8, barsPer: 1, prog: [0, 4, 5, 3, 0, 3, 4, 0], arp: P.roll, arpVol: 0.06, arpOct: 1, pad: 0, bass: 0.12, bell: 0, lead: 0.7, hat: 0.03, rev: 0.15 },
+    { id: 'cavern', name: 'Cavern Chiptune', emoji: '🕳️', desc: 'Mysterious cave, soft square waves', chip: 1, root: 52, scale: 'minor', bpm: 84, steps: 8, barsPer: 1, prog: [0, 5, 3, 4], arp: P.dream, arpVol: 0.07, arpOct: 1, pad: 0, bass: 0.12, bell: 0, lead: 0.5, hat: 0.02, rev: 0.4 },
+    { id: 'snow', name: 'Snowy Path', emoji: '❄️', desc: 'Calm retro walk through snow', chip: 1, root: 57, scale: 'dorian', bpm: 92, steps: 8, barsPer: 1, prog: [0, 3, 0, 6], arp: P.updown, arpVol: 0.055, arpOct: 1, pad: 0, bass: 0.1, bell: 0, lead: 0.6, hat: 0.025, rev: 0.3 },
+    { id: 'quest', name: 'Quest Menu', emoji: '📜', desc: 'Relaxed 8-bit pause screen', chip: 1, root: 50, scale: 'major', bpm: 72, steps: 8, barsPer: 1, prog: [0, 5, 3, 4], arp: P.sparse, arpVol: 0.06, arpOct: 1, pad: 0, bass: 0.1, bell: 0, lead: 0.4, rev: 0.35 },
+    { id: 'arcade', name: 'Arcade Focus', emoji: '👾', desc: 'Steady retro pulse for deep work', chip: 1, root: 48, scale: 'minor', bpm: 120, steps: 8, barsPer: 2, prog: [0, 5, 3, 4], arp: P.march, arpVol: 0.05, arpOct: 1, pad: 0, bass: 0.11, bell: 0, lead: 0.3, hat: 0.03, pulse: 0.07, rev: 0.2 },
+    { id: 'neon', name: 'Neon Drop', emoji: '🎧', desc: 'Dance beat, bright synth lead', cat: 'dance', dance: 1, root: 57, scale: 'minor', bpm: 128, steps: 8, barsPer: 1, prog: [0, 5, 2, 6], arp: P.roll, arpVol: 0.05, arpOct: 1, pad: 0.05, bass: 0.16, bell: 0, lead: 0, rev: 0.3 },
+    { id: 'drive', name: 'Night Drive', emoji: '🚗', desc: 'Four-on-the-floor, driving bass', cat: 'dance', dance: 1, root: 53, scale: 'minor', bpm: 122, steps: 8, barsPer: 2, prog: [0, 3, 5, 4], arp: P.updown, arpVol: 0.045, arpOct: 1, pad: 0.06, bass: 0.17, bell: 0.02, lead: 0, rev: 0.35 },
+    { id: 'rush', name: 'Sky Rush', emoji: '🚀', desc: 'Upbeat festival-style groove', cat: 'dance', dance: 1, root: 55, scale: 'major', bpm: 130, steps: 8, barsPer: 1, prog: [0, 4, 5, 3], arp: P.roll, arpVol: 0.05, arpOct: 1, pad: 0.06, bass: 0.15, bell: 0.03, lead: 0, rev: 0.3 },
+    { id: 'dawn', name: 'Peaceful Dawn', emoji: '🌅', desc: 'Warm pads, very slow and calm', cat: 'calm', root: 53, scale: 'major', bpm: 46, steps: 8, barsPer: 2, prog: [0, 3, 4, 0], arp: P.none, arpVol: 0, arpOct: 1, pad: 0.1, bass: 0.07, bell: 0.07, lead: 0.2, rev: 0.85 },
+    { id: 'forest', name: 'Forest Calm', emoji: '🌲', desc: 'Soft plucks with a light breeze', cat: 'calm', root: 52, scale: 'dorian', bpm: 58, steps: 8, barsPer: 1, prog: [0, 3, 6, 3], arp: P.sparse, arpVol: 0.07, arpOct: 1, pad: 0.04, bass: 0.05, bell: 0.04, lead: 0, rev: 0.6, wind: 0.04 },
+    { id: 'piano', name: 'Gentle Piano', emoji: '🎹', desc: 'Soft solo piano, unhurried', cat: 'musician', piano: 1, root: 48, scale: 'major', bpm: 60, steps: 8, barsPer: 1, prog: [0, 4, 5, 2, 3, 0, 3, 4], arp: P.roll, arpVol: 0.1, arpOct: 1, pad: 0, bass: 0.1, bell: 0, lead: 0, rev: 0.6 },
+    { id: 'nocturne', name: 'Night Nocturne', emoji: '🎼', desc: 'Minor-key piano for late study', cat: 'musician', piano: 1, root: 45, scale: 'minor', bpm: 54, steps: 6, barsPer: 1, prog: [0, 5, 3, 4, 0, 2, 3, 4], arp: P.waltz, arpVol: 0.11, arpOct: 1, pad: 0, bass: 0.1, bell: 0, lead: 0, rev: 0.65 },
+    { id: 'musicbox', name: 'Music Box', emoji: '🪅', desc: 'Delicate bells, lullaby feel', cat: 'musician', root: 60, scale: 'major', bpm: 70, steps: 8, barsPer: 1, prog: [0, 4, 5, 3], arp: P.bells, arpVol: 0, arpOct: 1, pad: 0, bass: 0, bell: 0.35, lead: 0, rev: 0.7 },
+    { id: 'storm', name: 'Rain & Thunder', emoji: '⛈️', desc: 'Heavy rain, rolling thunder', cat: 'nature', root: 48, scale: 'minor', bpm: 50, steps: 8, barsPer: 2, prog: [0], arp: P.none, arpVol: 0, arpOct: 1, pad: 0, bass: 0, bell: 0, lead: 0, rev: 0.7, rain: 0.2, wind: 0.05, thunder: 0.03 },
+    { id: 'drizzle', name: 'Soft Rain', emoji: '🌦️', desc: 'Light steady rain on a roof', cat: 'nature', root: 48, scale: 'minor', bpm: 50, steps: 8, barsPer: 2, prog: [0], arp: P.none, arpVol: 0, arpOct: 1, pad: 0, bass: 0, bell: 0, lead: 0, rev: 0.4, rain: 0.1 },
+    { id: 'gamma', name: 'Gamma 40 Hz', emoji: '🧠', desc: 'Binaural 40 Hz tone, use headphones', cat: 'focus', gamma: 200, root: 48, scale: 'minor', bpm: 50, steps: 8, barsPer: 2, prog: [0, 5], arp: P.none, arpVol: 0, arpOct: 1, pad: 0.04, bass: 0, bell: 0, lead: 0, rev: 0.6 },
+    { id: 'sizzle', name: 'Gamma Sizzle', emoji: '⚡', desc: '40 Hz pulse with crackly static', cat: 'focus', gamma: 220, crackle: 0.5, root: 48, scale: 'minor', bpm: 50, steps: 8, barsPer: 2, prog: [0], arp: P.none, arpVol: 0, arpOct: 1, pad: 0, bass: 0, bell: 0, lead: 0, rev: 0.2, rain: 0.03 },
     { id: 'lake', name: 'Tranquil Lake', emoji: '🌊', desc: 'Flute and harp by still water', root: 50, scale: 'dorian', bpm: 62, steps: 8, barsPer: 1, prog: [0, 3, 0, 6], arp: P.updown, arpVol: 0.08, arpOct: 1, pad: 0.05, bass: 0.07, bell: 0.04, lead: 0.55, rev: 0.7, wind: 0.04 }
   ];
   function trackById(id) { for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].id === id) return TRACKS[i]; return TRACKS[0]; }
@@ -69,6 +86,11 @@
     send.gain.value = T.rev; g.connect(comp); g.connect(send); send.connect(conv);
     if (T.rain) amb.push(noise(g, 'bandpass', 2600, 0.5, T.rain));
     if (T.wind) amb.push(noise(g, 'bandpass', 320, 0.8, T.wind, true));
+    if (T.gamma) {
+      var mg = ctx.createChannelMerger(2), bg = ctx.createGain(); bg.gain.value = 0.05; mg.connect(bg); bg.connect(g);
+      [T.gamma, T.gamma + 40].forEach(function (f, ch) { var o = ctx.createOscillator(); o.frequency.value = f; o.connect(mg, 0, ch); o.start(); amb.push({ src: o, lfo: null }); });
+      if (T.crackle) { var am = ctx.createOscillator(), ag = ctx.createGain(), tg = ctx.createGain(), to = ctx.createOscillator(), lv = ctx.createGain(); to.frequency.value = T.gamma; am.type = 'square'; am.frequency.value = 40; ag.gain.value = 0.5; tg.gain.value = 0.5; lv.gain.value = 0.05; am.connect(ag); ag.connect(tg.gain); to.connect(tg); tg.connect(lv); lv.connect(g); am.start(); to.start(); amb.push({ src: am, lfo: to }); }
+    }
     return { g: g, send: send, amb: amb };
   }
   function noise(dest, type, f, q, vol, wobble) {
@@ -88,8 +110,10 @@
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function pluck(f, t, d, v) {
     var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
-    o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2; g2.gain.value = 0.3;
-    lp.type = 'lowpass'; lp.frequency.value = Math.min(7000, f * 6); env(g, t, 0.008, v, d);
+    o.type = cur.chip ? 'square' : 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2; g2.gain.value = cur.chip ? 0 : 0.3;
+    lp.type = 'lowpass'; lp.frequency.value = Math.min(7000, f * (cur.chip ? 4 : 6)); env(g, t, 0.008, v, cur.chip ? Math.min(d, 0.28) : d);
+    if (cur.piano) { o.type = 'triangle'; g2.gain.value = 0.45; lp.frequency.value = Math.min(5000, f * 5); g.gain.cancelScheduledValues(t); env(g, t, 0.004, v * 1.3, 1.8); d = 1.8; }
+    if (cur.dance) { o.type = 'sawtooth'; g2.gain.value = 0; lp.frequency.value = 3200; env(g, t, 0.004, v, 0.22); d = 0.25; }
     o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(tb.g); o.start(t); o2.start(t); o.stop(t + d + 0.1); o2.stop(t + d + 0.1);
   }
   function bell(f, t, v) {
@@ -104,13 +128,30 @@
   }
   function flute(f, t, d, v) {
     var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-    o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = 0.15;
+    o.type = cur.chip ? 'square' : 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = cur.chip ? 0 : 0.15;
     lfo.frequency.value = 5; lg.gain.value = f * 0.006; lfo.connect(lg); lg.connect(o.frequency);
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.12); g.gain.setValueAtTime(v, t + d * 0.7); g.gain.linearRampToValueAtTime(0.0001, t + d);
     o.connect(g); o2.connect(g2); g2.connect(g); g.connect(tb.g); [o, o2, lfo].forEach(function (x) { x.start(t); x.stop(t + d + 0.05); });
   }
   function bass(f, t, d, v) {
-    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; env(g, t, 0.03, v, d); o.connect(g); g.connect(tb.g); o.start(t); o.stop(t + d + 0.1);
+    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = cur.chip ? 'triangle' : 'sine'; o.frequency.value = f; env(g, t, 0.03, v, cur.chip ? Math.min(d, 0.45) : d); o.connect(g); g.connect(tb.g); o.start(t); o.stop(t + d + 0.1);
+  }
+  function hat(t, v) {
+    var src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf; hp.type = 'highpass'; hp.frequency.value = 6000; env(g, t, 0.002, v, 0.04);
+    src.connect(hp); hp.connect(g); g.connect(tb.g); src.start(t, Math.random()); src.stop(t + 0.08);
+  }
+  function clap(t, v) {
+    var src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf; bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.9; env(g, t, 0.003, v, 0.12);
+    src.connect(bp); bp.connect(g); g.connect(tb.g); src.start(t, Math.random()); src.stop(t + 0.2);
+  }
+  function rumble(t) {
+    var src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf; lp.type = 'lowpass'; lp.frequency.value = 140;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + 4.2);
+    src.connect(lp); lp.connect(g); g.connect(tb.g); src.loop = true; src.start(t); src.stop(t + 4.4);
+  }
+  function click(t, v) {
+    var src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf; hp.type = 'highpass'; hp.frequency.value = 3500; env(g, t, 0.001, v, 0.012);
+    src.connect(hp); hp.connect(g); g.connect(tb.g); src.start(t, Math.random() * 1.5); src.stop(t + 0.03);
   }
   function thump(t, v) {
     var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.18); env(g, t, 0.005, v, 0.22); o.connect(g); g.connect(tb.g); o.start(t); o.stop(t + 0.3);
@@ -122,11 +163,19 @@
     var d = T.prog[Math.floor(bar / T.barsPer) % T.prog.length], first = (bar % T.barsPer === 0 && sib === 0), len = T.barsPer * spb * sd;
     function m(deg) { return T.root + degNote(T.scale, deg); }
     if (first) {
-      padNote([hz(m(d)), hz(m(d + 2)), hz(m(d + 4))], t, len, T.pad); bass(hz(m(d) - 12), t, len * 0.9, T.bass); notes += 2;
+      if (T.pad) padNote([hz(m(d)), hz(m(d + 2)), hz(m(d + 4))], t, len, T.pad); if (T.bass) bass(hz(m(d) - 12), t, len * 0.9, T.bass); notes += 2;
     } else if (T.bass && sib === Math.floor(spb / 2) && T.steps === 8 && T.barsPer === 1 && T.bpm > 70) { bass(hz(m(d + 4) - 12), t, sd * 3, T.bass * 0.6); notes++; }
     if (T.pulse && (T.steps === 6 ? sib === 0 : sib % 2 === 0)) { thump(t, sib === 0 ? T.pulse : T.pulse * 0.6); notes++; }
+    if (T.dance) {
+      if (sib % 2 === 0) thump(t, 0.55); else { hat(t, 0.05); bass(hz(m(d) - 12), t, sd * 0.85, T.bass); }
+      if (sib === 2 || sib === 6) clap(t, 0.07); notes += 2;
+    }
+    if (T.thunder && Math.random() < T.thunder) { rumble(t + Math.random() * sd); notes++; }
+    if (T.crackle) for (var ci = 0; ci < 5; ci++) if (Math.random() < T.crackle) { click(t + Math.random() * sd, 0.12 + Math.random() * 0.15); notes++; }
+    if (T.hat && sib % 2 === 1) { hat(t, T.hat); notes++; }
+    if (T.chip && T.steps === 8 && sib % 2 === 0 && sib > 0) { bass(hz(m(d + (sib === 4 ? 4 : 0)) - 12), t, sd * 1.6, T.bass * 0.8); notes++; }
     var a = T.arp.length ? T.arp[sib % T.arp.length] : -1;
-    if (a >= 0 && Math.random() > 0.08) { var tones = [d, d + 2, d + 4, d + 7, d + 9, d + 11, d + 14]; pluck(hz(m(tones[a]) + 12 * T.arpOct), t + Math.random() * 0.012, sd * 5, T.arpVol * (sib === 0 ? 1.15 : 0.9)); notes++; }
+    if (a >= 0 && T.arpVol > 0 && Math.random() > 0.08) { var tones = [d, d + 2, d + 4, d + 7, d + 9, d + 11, d + 14]; pluck(hz(m(tones[a]) + 12 * T.arpOct), t + Math.random() * 0.012, sd * 5, T.arpVol * (sib === 0 ? 1.15 : 0.9)); notes++; }
     if (T.bell && Math.random() < T.bell) { var bd = [0, 2, 4, 7, 9][Math.floor(Math.random() * 5)]; bell(hz(m(d + bd) + 24), t + Math.random() * 0.02, 0.05); notes++; }
     if (T.lead && sib === 0 && bar % 2 === 1 && Math.random() < T.lead) {
       var deg = d + 7 + [0, 2, 4][Math.floor(Math.random() * 3)], cnt = 3 + Math.floor(Math.random() * 3), tt = t + sd;
@@ -185,7 +234,10 @@
     var now = el('p', { class: 'small', style: 'margin:6px 0' });
     var cv = el('canvas', { class: 'eq', width: 64, height: 16, 'aria-hidden': 'true' });
     var grid = el('div', { class: 'trkgrid', role: 'group', 'aria-label': 'Choose a track' });
-    TRACKS.forEach(function (T) { btns[T.id] = el('button', { class: 'trk', onclick: function () { select(T.id); } }, el('span', { class: 'te', text: T.emoji, 'aria-hidden': 'true' }), el('span', null, el('b', { text: T.name }), el('small', { text: T.desc }))); grid.appendChild(btns[T.id]); });
+    var CATS = { chip: '🕹️ 8-bit retro RPG (original, Undertale-style)', dance: '🎧 Dance beats (NCS-style, original)', calm: '🌅 Peaceful & tranquil', musician: '🎹 Piano & musician', nature: '⛈️ Rain & storm sounds', focus: '🧠 Gamma 40 Hz & sizzle', royal: '🏰 Royal court' }, shown = {};
+    TRACKS.forEach(function (T) { var c = T.cat || (T.chip ? 'chip' : 'royal'); T.__c = c; });
+    ['royal', 'chip', 'dance', 'calm', 'musician', 'nature', 'focus'].forEach(function (c) { var list = TRACKS.filter(function (T) { return T.__c === c; }); if (!list.length) return; grid.appendChild(el('h4', { class: 'cat', text: CATS[c] })); list.forEach(function (T) { addBtn(T); }); });
+    function addBtn(T) { btns[T.id] = el('button', { class: 'trk', onclick: function () { select(T.id); } }, el('span', { class: 'te', text: T.emoji, 'aria-hidden': 'true' }), el('span', null, el('b', { text: T.name }), el('small', { text: T.desc }))); grid.appendChild(btns[T.id]); }
     var vol = el('input', { type: 'range', min: 0, max: 100, 'aria-label': 'Music volume', oninput: function () { setVolume(this.value / 100); } });
     var sfxBox = el('input', { type: 'checkbox', id: 'sfxbox', onchange: function () { setSfx(this.checked); if (this.checked) sfx('done'); } });
     var sl = el('select', { 'aria-label': 'Sleep timer', onchange: function () { sleep(+this.value); } }, [[0, 'Sleep timer: off'], [15, 'Stop after 15 min'], [30, 'Stop after 30 min'], [60, 'Stop after 60 min']].map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
@@ -196,8 +248,8 @@
       for (var id in btns) btns[id].setAttribute('aria-pressed', id === S.track ? 'true' : 'false');
       vol.value = Math.round(S.vol * 100); sfxBox.checked = S.sfx;
     }
-    sec.appendChild(el('h3', { text: '🎼 Study music' }));
-    sec.appendChild(el('p', { class: 'muted small', text: TRACKS.length + ' original tracks played live inside the app. Nothing is copied from anyone, so there is no copyright, and it works offline.' }));
+    sec.appendChild(el('h3', { text: '🎼 Music & sounds' }));
+    sec.appendChild(el('p', { class: 'muted small', text: TRACKS.length + ' original tracks (royal, 8-bit, dance, piano, rain and gamma) played live inside the app. Nothing is copied from any game or artist, so there is no copyright, and it works offline. Gamma tones are a focus aid some people like; research on benefits is early, so treat it as optional. Use headphones for the binaural one.' }));
     sec.appendChild(el('div', { class: 'row', style: 'align-items:center;gap:8px;flex-wrap:wrap' }, playBtn, nextBtn, cv));
     sec.appendChild(now); sec.appendChild(grid);
     sec.appendChild(el('div', { class: 'musicrow' }, el('label', { for: undefined, text: '🔊' }), vol));

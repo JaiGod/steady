@@ -45,9 +45,9 @@ Open the **Coach** tab, pick a provider (Claude, OpenAI, Google Gemini, OpenRout
 ## Look and feel
 A calm royal palace hall in pixel art (marble floor and carpet leading to a golden throne, columns with parallax depth, swaying chandeliers, candle sconces, window light shafts, drifting blossoms and sparkles), drawn in code. It reacts to your pointer or phone tilt. It pauses when the tab is hidden and stays still if your device is set to reduce motion.
 
-## Study music (12 tracks, built in)
+## Music tab (29 tracks, built in)
 
-The Focus tab has a **Study music** card with 12 original tracks to choose from: Royal Court, Throne Room, Moonlit Garden, Quiet Library, Castle Rain, Morning Courtyard, Crystal Hall, Deep Focus, Minstrel's Waltz, Royal March, Starlit Dream and Tranquil Lake. A 🎵 button in the header plays or pauses from any tab. There is also a volume slider, a sleep timer and soft UI sounds (task done, focus complete, card flip).
+The **Music** tab has 29 original tracks in 7 groups: royal court, 8-bit retro RPG (Undertale-style, original), dance beats (NCS-style, original), peaceful, piano, rain & thunder, and gamma 40 Hz / sizzle. Royal tracks include: Royal Court, Throne Room, Moonlit Garden, Quiet Library, Castle Rain, Morning Courtyard, Crystal Hall, Deep Focus, Minstrel's Waltz, Royal March, Starlit Dream and Tranquil Lake. A 🎵 button in the header plays or pauses from any tab. There is also a volume slider, a sleep timer and soft UI sounds (task done, focus complete, card flip).
 
 The tracks are generated live with the Web Audio API (harp, flute, bells, pads, rain and wind, with a hall reverb), so nothing is sampled or downloaded. That means no copyright to clear, no extra permissions, and it works offline. The card also links out to YouTube, YouTube Audio Library and Spotify searches for more music; those open in the browser and are not part of the app.
 

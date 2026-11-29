@@ -116,3 +116,5 @@ main>h2,main>p,.banner{background:rgba(255,255,255,.8);backdrop-filter:blur(4px)
 .eq{width:128px;height:32px;image-rendering:pixelated;background:rgba(43,42,76,.9);border-radius:6px}
 .moremusic summary{cursor:pointer;font-weight:700;font-size:14px;margin:6px 0}
 @media (prefers-reduced-motion:reduce){.musicbtn.on{animation:none!important}}
+
+.trkgrid .cat{grid-column:1/-1;margin:10px 0 0;font-size:13px;color:var(--ink)}

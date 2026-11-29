@@ -52,7 +52,7 @@
     if (state.demo) { b.appendChild(document.createTextNode('Sample data is loaded so you can explore. It is not real.')); b.appendChild(h('button', { class: 'btn sm warn', text: 'Clear', onclick: function () { var tok = state.token; state = fresh(); state.token = tok; save(); render(); } })); }
     document.querySelectorAll('.tabs button').forEach(function (btn) { if (btn.dataset.tab === tab) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current'); });
     main.textContent = '';
-    ({ today: viewToday, plan: viewPlan, load: viewLoad, focus: viewFocus, school: viewSchool, coach: viewCoach, about: viewAbout })[tab]();
+    ({ today: viewToday, plan: viewPlan, load: viewLoad, focus: viewFocus, school: viewSchool, coach: viewCoach, music: viewMusic, about: viewAbout })[tab]();
   }
   document.querySelector('.tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { if (window.SteadyAudio) SteadyAudio.sfx('tap'); go(b.dataset.tab); } });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
@@ -118,7 +118,6 @@
   /* ---------- Today ---------- */
   function viewToday() {
     todayTop();
-    if (window.SteadyAudio) main.appendChild(SteadyAudio.card());
     var t0 = today(), st = dstat(t0), prod = ST.productivity(state.tasks, st.focus, t0), lv = ST.levelFor(state.xp), sk = ST.streak(state.stats, t0);
     var R = 54, C = 2 * Math.PI * R, pct = prod.score / 100;
     var ring = h('div', { class: 'ring', role: 'img', 'aria-label': 'Productivity score ' + prod.score + ' out of 100' }), svg = svgEl('svg', { viewBox: '0 0 128 128' });
@@ -318,9 +317,13 @@
       tm ? h('button', { class: 'btn warn', style: 'width:100%', text: 'End early', onclick: function () { var done = Math.floor((Date.now() - (tm.endAt - tm.minutes * 60000)) / 60000); if (done > 0) { dstat(t0).focus += done; state.xp += done; } state.timer = null; save(); render(); toast(done > 0 ? 'Logged ' + done + ' min' : 'Timer stopped'); } })
         : h('button', { class: 'btn', style: 'width:100%', text: 'Start ' + preset + ' minutes', onclick: function () { state.timer = { endAt: Date.now() + preset * 60000, minutes: preset }; save(); render(); } })));
     main.appendChild(h('section', { class: 'card' }, h('h3', { text: 'Today' }), h('p', { style: 'margin:0' }, h('b', { text: mins(dstat(t0).focus) }), ' of ' + mins(ST.DAILY_FOCUS_GOAL) + ' goal. A day counts toward your streak at 25 focus minutes or one finished task.'), h('p', { class: 'small', style: 'margin:6px 0 0', text: 'Your forest: ' + totalTrees() + (totalTrees() === 1 ? ' tree' : ' trees') + ' (' + (dstat(t0).trees || 0) + ' today)' })));
-    if (window.SteadyAudio) main.appendChild(SteadyAudio.card());
     main.appendChild(cardsSection());
     paint(); if (tm) tick = setInterval(paint, 500);
+  }
+
+  function viewMusic() {
+    main.appendChild(h('h2', { text: 'Music' }));
+    if (window.SteadyAudio) main.appendChild(SteadyAudio.card()); else main.appendChild(h('p', { class: 'muted', text: 'Audio is not available here.' }));
   }
 
   /* ---------- School ---------- */
