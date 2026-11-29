@@ -2,7 +2,8 @@
 import { writeFileSync } from 'node:fs';
 const out = [], fail = [];
 const log = (ok, msg) => { const l = (ok ? 'PASS ' : 'FAIL ') + msg; console.log(l); out.push(l); if (!ok) fail.push(msg); };
-const targets = await (await fetch('http://127.0.0.1:9222/json')).json();
+setTimeout(() => { console.log('FAIL global timeout'); process.exit(2); }, 240000);
+let targets = []; for (let k = 0; k < 20; k++) { try { targets = await (await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(5000) })).json(); if (targets.some(t => t.url && t.url.includes('appassets'))) break; } catch (e) { console.log('devtools not ready', e.message); } await new Promise(r => setTimeout(r, 3000)); }
 const page = targets.find(t => t.type === 'page' && t.url.includes('appassets'));
 if (!page) { console.log('No Steady page target', JSON.stringify(targets)); process.exit(1); }
 const ws = new WebSocket(page.webSocketDebuggerUrl); let id = 0; const pend = new Map(), errs = [];
@@ -10,7 +11,7 @@ ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) 
   if (m.method === 'Runtime.exceptionThrown') errs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errs.push(m.params.args.map(a => a.value ?? a.description).join(' ')); };
 await new Promise(r => ws.onopen = r);
-const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); setTimeout(() => { if (pend.has(i)) { pend.delete(i); console.log('timeout ' + method); r({}); } }, 15000); });
 const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); return r.result?.result?.value; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 await send('Runtime.enable');
