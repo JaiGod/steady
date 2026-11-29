@@ -1,5 +1,21 @@
 # Steady (Time Management App, beta v2)
 
+<p align="center">
+  <img src="docs/icons/icon-192.png" alt="Steady app icon" width="96" height="96">
+</p>
+
+<p align="center">
+  <a href="https://github.com/JaiGod/steady/releases/latest/download/Steady.apk">
+    <img alt="Download the Android APK" src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  </a>
+  &nbsp;
+  <a href="https://jaigod.github.io/steady/">
+    <img alt="Open the web app" src="https://img.shields.io/badge/Open-Web%20App-3A2F78?style=for-the-badge&logo=googlechrome&logoColor=white">
+  </a>
+</p>
+
+> Install steps: open the APK link on your Android phone, tap the downloaded file, and allow "install unknown apps" for your browser or Files app when asked. This is a debug build for testing (not yet on Google Play). The APK is rebuilt automatically from every push to `main`.
+
 A new, separate app from the original [Time Management App](https://github.com/jaineil32624/time-management-app). Same idea, rebuilt around one new question: **what happens when every teacher assigns work on the same day?**
 
 Steady is an offline-first app for students that plans your own work, forecasts crowded days, and lets a class see its combined workload with no accounts or servers. Built for the NJSBA STEAM Tank Challenge.
@@ -20,8 +36,17 @@ Steady is an offline-first app for students that plans your own work, forecasts 
 - Flash cards with a quick review round
 - Stress check-in and a "one win today" line, kept on the device (a self check-in, not medical advice)
 
+## AI Coach (optional, bring your own API key)
+Open the **Coach** tab, pick a provider (Claude, OpenAI, Google Gemini, OpenRouter, or any OpenAI-compatible API), paste your key, and ask for help planning your week, or paste a syllabus and let it suggest tasks (you review before anything is added).
+- The key is stored only on your device and sent only to the provider you choose. Steady has no server. Use a key with a spending limit.
+- By default the coach sees only dates, item types, and difficulty. Task names and subjects are shared only if you opt in; you can also share nothing.
+- Without a key the whole app still works offline.
+
+## Look and feel
+A calm royal palace hall in pixel art (marble floor and carpet leading to a golden throne, columns with parallax depth, swaying chandeliers, candle sconces, window light shafts, drifting blossoms and sparkles), drawn in code. It reacts to your pointer or phone tilt. It pauses when the tab is hidden and stays still if your device is set to reduce motion.
+
 ## Tabs
-Today · Plan · Load · Focus · School · Method
+Today · Plan · Load · Focus · School · Coach · Method
 
 ## Evidence
 Our own survey of 92 students: 86% struggled with time management; reasons were schoolwork 82%, too much homework 66%, after-school activities 58%, college applications 38%.
@@ -32,7 +57,7 @@ Item load: Homework 1, Quiz 2, Essay 3, Project 3, Test 4, +1 if hard. Day level
 ## Run, test, build
 - Open `docs/index.html` (or serve `docs/`; it is a PWA, so it installs and works offline).
 - `npm test` runs 23 engine tests.
-- Android wrapper (WebView): `./gradlew assembleDebug`. **Not built or tested yet** (needs the Android SDK).
+- Android wrapper (WebView): built in the cloud by GitHub Actions (`.github/workflows/build-apk.yml`) or locally with `./gradlew assembleDebug`.
 
 Screenshots in `docs/screenshots/` use sample data, not real students.
 

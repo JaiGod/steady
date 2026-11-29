@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -16,7 +18,16 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Name the APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk Steady.apk
       - uses: actions/upload-artifact@v4
         with:
           name: steady-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: Steady.apk
+      - name: Publish to the "latest" release (stable download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Steady (latest APK)" --notes "Debug APK built automatically from the newest commit on main. Install it on an Android phone (allow installs from your browser or Files app)."
+          gh release upload latest Steady.apk --clobber
+          gh release edit latest --notes "Debug APK built from commit ${GITHUB_SHA::7}. Install on Android (allow installs from your browser or Files app)."
