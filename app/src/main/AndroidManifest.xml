@@ -2,6 +2,7 @@
     <!-- Steady works offline. INTERNET is only used by the optional AI Coach (your own API key). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
+        android:hardwareAccelerated="true"
         android:allowBackup="false"
         android:label="@string/app_name"
         android:icon="@drawable/ic_launcher"

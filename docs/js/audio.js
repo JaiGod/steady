@@ -60,12 +60,14 @@
   function ensure() {
     if (ctx) return ctx;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-    try { ctx = new AC(); } catch (e) { return null; }
+    var LITE = document.documentElement.classList.contains('lite');
+    try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { try { ctx = new AC(); } catch (e2) { return null; } }
+    ctx.__lite = LITE;
     master = ctx.createGain(); master.gain.value = 0;
     comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.25;
     comp.connect(master); master.connect(ctx.destination);
     analyser = ctx.createAnalyser(); analyser.fftSize = 256; master.connect(analyser);
-    conv = ctx.createConvolver(); conv.buffer = impulse(2.8); conv.connect(comp);
+    conv = ctx.createConvolver(); conv.buffer = impulse(LITE ? 1.6 : 2.8); conv.connect(comp);
     sfxOut = ctx.createGain(); sfxOut.gain.value = 0.9; sfxOut.connect(ctx.destination);
     var n = ctx.sampleRate * 2, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0), last = 0;
     for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.04 * w) / 1.04; d[i] = (w * 0.6 + last * 6) * 0.5; }
@@ -124,7 +126,7 @@
     var lp = ctx.createBiquadFilter(), g = ctx.createGain(); lp.type = 'lowpass'; lp.frequency.value = 850;
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v / Math.sqrt(fs.length), t + Math.min(1.4, d * 0.4)); g.gain.setValueAtTime(v / Math.sqrt(fs.length), t + d * 0.7); g.gain.linearRampToValueAtTime(0.0001, t + d + 0.6);
     lp.connect(g); g.connect(tb.g);
-    fs.forEach(function (f) { [-6, 6].forEach(function (c) { var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = c; o.connect(lp); o.start(t); o.stop(t + d + 0.7); }); });
+    fs.forEach(function (f) { (ctx.__lite ? [0] : [-6, 6]).forEach(function (c) { var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = c; o.connect(lp); o.start(t); o.stop(t + d + 0.7); }); });
   }
   function flute(f, t, d, v) {
     var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
@@ -183,7 +185,8 @@
     }
   }
   function pump() {
-    if (!ctx || !playing || !cur || ctx.state !== 'running') return;
+    if (!ctx || !playing || !cur) return;
+    if (ctx.state !== 'running') { if (!document.hidden) ctx.resume(); return; }
     var sd = 60 / cur.bpm / 2;
     if (nextT < ctx.currentTime - 0.5) nextT = ctx.currentTime + 0.05;
     while (nextT < ctx.currentTime + 0.4) { sched(step, nextT); nextT += sd; step++; }
@@ -197,7 +200,10 @@
   function fire() { listeners = listeners.filter(function (f) { try { return f() !== false; } catch (e) { return false; } }); var b = document.getElementById('musicBtn'); if (b) { b.setAttribute('aria-pressed', playing ? 'true' : 'false'); b.setAttribute('aria-label', playing ? 'Pause music' : 'Play music'); b.classList.toggle('on', playing); } }
   function play() {
     if (!ensure()) return false;
-    S.on = true; save(); playing = true; ctx.resume(); startTrack(); setMaster(); fire(); return true;
+    S.on = true; save(); playing = true;
+    try { var sb = ctx.createBufferSource(); sb.buffer = ctx.createBuffer(1, 1, 22050); sb.connect(ctx.destination); sb.start(0); } catch (e) {}
+    var r = ctx.resume(); if (r && r.then) r.then(function () { nextT = ctx.currentTime + 0.05; pump(); }).catch(function (e) { console.warn('audio resume failed', e); });
+    startTrack(); setMaster(); fire(); return true;
   }
   function pause() {
     S.on = false; save(); playing = false; setMaster(); clearTimeout(sleepT); fire();

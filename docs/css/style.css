@@ -118,3 +118,16 @@ main>h2,main>p,.banner{background:rgba(255,255,255,.8);backdrop-filter:blur(4px)
 @media (prefers-reduced-motion:reduce){.musicbtn.on{animation:none!important}}
 
 .trkgrid .cat{grid-column:1/-1;margin:10px 0 0;font-size:13px;color:var(--ink)}
+
+/* lite mode (phones, the APK): blur over an animated background is the biggest cost, so use solid panels */
+.lite .card,.lite .top,.lite main>h2,.lite main>p,.lite .banner,.lite .tabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lite .card{background:rgba(255,255,255,.97)}.lite .top{background:#FAF6FF}.lite .tabs{background:#FFFFFF}.lite main>h2,.lite main>p,.lite .banner{background:rgba(255,255,255,.95)}
+.lite .chip,.lite .brand img{animation:none!important}
+/* in the APK, Android supplies the system-bar padding */
+.inapp .top{padding-top:12px}.inapp .tabs{padding-bottom:6px}
+/* 8 tabs must fit a 360px phone */
+.tabs{gap:2px;padding-left:4px;padding-right:4px}.tabs button{min-width:0;padding:5px 0}
+@media (max-width:440px){.tabs button{font-size:10.5px;letter-spacing:-.2px}.tabs button span{font-size:18px}}
+@media (max-width:360px){.tabs button{font-size:9.5px}.tabs button span{font-size:17px}}
+.trk{min-width:0}.trk b,.trk small{overflow-wrap:anywhere}
+@media (max-width:340px){.trkgrid{grid-template-columns:1fr}}

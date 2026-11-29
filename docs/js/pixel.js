@@ -3,7 +3,8 @@
    user prefers reduced motion; paused when the tab is hidden. */
 (function () {
   'use strict';
-  var PX = 4, W = 0, H = 0, bg, g, fx, fg, t = 0, last = 0, raf = 0, parts = [], fxRaf = 0;
+  var LITE = document.documentElement.classList.contains('lite'), FRAME = LITE ? 125 : 83;
+  var PX = LITE ? 5 : 4, W = 0, H = 0, bg, g, fx, fg, t = 0, last = 0, raf = 0, parts = [], fxRaf = 0;
   var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var seed = 7; function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
   var BANDS = ['#1B1A4A', '#26225E', '#322B73', '#443685', '#5C4799', '#7C5BA6', '#A06FAE', '#C68AB4', '#E3A6B8', '#F2C3AE', '#FADDB0'];
@@ -130,7 +131,7 @@
     for (var v = 0; v < 6; v++) { var a = 0.2 - v * 0.03; shade(0, 0, 2 + v * 2 > 0 ? 3 : 0, H, a); shade(W - 3, 0, 3, H, a); }
     shade(0, 0, W, 3, 0.3); shade(0, 0, W, 8, 0.15); shade(0, H - 4, W, 4, 0.3);
   }
-  function tick(ts) { raf = requestAnimationFrame(tick); if (ts - last < 83) return; last = ts; draw(ts / 1000); }
+  function tick(ts) { raf = requestAnimationFrame(tick); if (ts - last < FRAME) return; last = ts; draw(ts / 1000); }
   function start() { if (reduce || raf) return; raf = requestAnimationFrame(tick); }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
   window.addEventListener('pointermove', function (e) { camT = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2)); }, { passive: true });

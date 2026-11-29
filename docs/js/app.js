@@ -526,6 +526,10 @@
     state.xp = 310; state.paper = 24; state.blocks = []; state.mood = {}; state.mood[A(-3)] = 2; state.mood[A(-2)] = 3; state.mood[A(-1)] = 4; state.mood[t0] = 4; state.stats[A(-1)].trees = 2; state.cards = [{ id: 'c1', subject: 'Calc BC', q: 'd/dx sin x', a: 'cos x', box: 0 }, { id: 'c2', subject: 'Chem', q: 'Avogadro number', a: '6.022 × 10^23', box: 0 }]; state.demo = true; save(); go('today');
   }
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator && location.hostname.indexOf('appassets') >= 0) {
+    /* inside the APK the files are already local; an old service worker would keep serving an outdated copy */
+    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+  } else if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
   render();
 })();
