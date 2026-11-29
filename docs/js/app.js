@@ -54,7 +54,7 @@
     main.textContent = '';
     ({ today: viewToday, plan: viewPlan, load: viewLoad, focus: viewFocus, school: viewSchool, coach: viewCoach, about: viewAbout })[tab]();
   }
-  document.querySelector('.tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(b.dataset.tab); });
+  document.querySelector('.tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { if (window.SteadyAudio) SteadyAudio.sfx('tap'); go(b.dataset.tab); } });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
 
   /* ---------- tasks ---------- */
@@ -63,7 +63,7 @@
     var t0 = today();
     if (!t.done) {
       t.done = true; t.completedOn = t0; dstat(t0).done++;
-      if (!t.rewardClaimed) { t.rewardClaimed = true; state.xp += ST.DIFFICULTY[t.difficulty].xp; toast('Done! +' + ST.DIFFICULTY[t.difficulty].xp + ' XP'); if (window.PixelFX) PixelFX.burst(46); }
+      if (!t.rewardClaimed) { t.rewardClaimed = true; state.xp += ST.DIFFICULTY[t.difficulty].xp; toast('Done! +' + ST.DIFFICULTY[t.difficulty].xp + ' XP'); if (window.PixelFX) PixelFX.burst(46); if (window.SteadyAudio) SteadyAudio.sfx('done'); }
     } else { t.done = false; if (t.completedOn && dstat(t.completedOn).done > 0) dstat(t.completedOn).done--; t.completedOn = null; }
     save(); render();
   }
@@ -283,7 +283,7 @@
       if (order && idx < order.length) {
         var c = order[idx];
         box.appendChild(h('div', { class: 'entry', style: 'border-left:4px solid ' + subjColor(c.subject) + ';padding:14px;min-height:70px;flex-direction:column;align-items:flex-start' }, h('span', { class: 'muted small', text: (c.subject || 'General') + ' · ' + (idx + 1) + ' of ' + order.length }), h('b', { text: flipped ? c.a : c.q })));
-        box.appendChild(flipped ? h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', text: 'Got it (+2 XP)', onclick: function () { state.xp += 2; c.box = (c.box || 0) + 1; save(); if (window.PixelFX) PixelFX.burst(18, 0.5, 0.4); idx++; flipped = false; draw(); } }), h('button', { class: 'btn sm alt', text: 'Again', onclick: function () { idx++; flipped = false; draw(); } }))
+        box.appendChild(flipped ? h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', text: 'Got it (+2 XP)', onclick: function () { state.xp += 2; c.box = (c.box || 0) + 1; save(); if (window.PixelFX) PixelFX.burst(18, 0.5, 0.4); if (window.SteadyAudio) SteadyAudio.sfx('done'); idx++; flipped = false; draw(); } }), h('button', { class: 'btn sm alt', text: 'Again', onclick: function () { idx++; flipped = false; draw(); } }))
           : h('button', { class: 'btn sm', style: 'margin-top:8px', text: 'Flip', onclick: function () { flipped = true; draw(); } }));
         return;
       }
@@ -302,7 +302,7 @@
     var tm = state.timer; if (!tm || Date.now() < tm.endAt) return;
     state.timer = null; var t0 = ST.ymd(new Date(tm.endAt)); dstat(t0).focus += tm.minutes; dstat(t0).trees = (dstat(t0).trees || 0) + 1; state.xp += tm.minutes; save();
     if (navigator.vibrate) try { navigator.vibrate([200, 100, 200]); } catch (e) {}
-    if (window.PixelFX) PixelFX.burst(70); setTimeout(function () { toast('Focus session complete: +' + tm.minutes + ' XP and a tree planted'); }, 50);
+    if (window.PixelFX) PixelFX.burst(70); if (window.SteadyAudio) SteadyAudio.sfx('win'); setTimeout(function () { toast('Focus session complete: +' + tm.minutes + ' XP and a tree planted'); }, 50);
   }
   function viewFocus() {
     var tm = state.timer, t0 = today();
@@ -317,6 +317,7 @@
       tm ? h('button', { class: 'btn warn', style: 'width:100%', text: 'End early', onclick: function () { var done = Math.floor((Date.now() - (tm.endAt - tm.minutes * 60000)) / 60000); if (done > 0) { dstat(t0).focus += done; state.xp += done; } state.timer = null; save(); render(); toast(done > 0 ? 'Logged ' + done + ' min' : 'Timer stopped'); } })
         : h('button', { class: 'btn', style: 'width:100%', text: 'Start ' + preset + ' minutes', onclick: function () { state.timer = { endAt: Date.now() + preset * 60000, minutes: preset }; save(); render(); } })));
     main.appendChild(h('section', { class: 'card' }, h('h3', { text: 'Today' }), h('p', { style: 'margin:0' }, h('b', { text: mins(dstat(t0).focus) }), ' of ' + mins(ST.DAILY_FOCUS_GOAL) + ' goal. A day counts toward your streak at 25 focus minutes or one finished task.'), h('p', { class: 'small', style: 'margin:6px 0 0', text: 'Your forest: ' + totalTrees() + (totalTrees() === 1 ? ' tree' : ' trees') + ' (' + (dstat(t0).trees || 0) + ' today)' })));
+    if (window.SteadyAudio) main.appendChild(SteadyAudio.card());
     main.appendChild(cardsSection());
     paint(); if (tm) tick = setInterval(paint, 500);
   }
