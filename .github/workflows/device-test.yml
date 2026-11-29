@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   emulator:
     runs-on: ubuntu-latest
@@ -32,6 +34,14 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
           emulator-boot-timeout: 600
           script: bash ci/device-test.sh
+      - name: Publish results to device-test-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp -r ci-out/. /tmp/res/ 2>/dev/null || true
+          cd /tmp/res && git init -q && git checkout -q -b device-test-results
+          git config user.name "steady-ci" && git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -q -m "Device test ${{ github.sha }}" || true
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" device-test-results
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: device-test, path: ci-out }

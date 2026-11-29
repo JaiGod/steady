@@ -39,8 +39,9 @@ log(lay.labelsFit, 'tab labels fit (min tab ' + lay.minTabW + 'px)');
 const f1 = await fps(); console.log('FPS today', JSON.stringify(f1)); out.push('FPS today ' + JSON.stringify(f1));
 log(f1.fps >= 30, 'Today tab smooth enough (' + f1.fps + ' fps)');
 
-for (const t of ['plan', 'load', 'focus', 'school', 'coach', 'about', 'music']) { await tap(`[data-tab=${t}]`); const cur = await ev(`document.querySelector('[aria-current=page]')?.dataset.tab`); log(cur === t, 'tab ' + t + ' opens by tap'); }
-await tap('.trk'); await sleep(3500);
+for (const t of ['plan', 'load', 'focus', 'school', 'coach', 'about', 'music']) { await tap(`[data-tab=${t}]`); if (t === 'plan' || t === 'focus') { await send('Page.enable'); const r = await send('Page.captureScreenshot', { format: 'png' }); if (r.result?.data) writeFileSync('ci-out/tab-' + t + '.png', Buffer.from(r.result.data, 'base64')); } const cur = await ev(`document.querySelector('[aria-current=page]')?.dataset.tab`); log(cur === t, 'tab ' + t + ' opens by tap'); }
+await send('Page.enable'); const shot = async n => { const r = await send('Page.captureScreenshot', { format: 'png' }); if (r.result?.data) writeFileSync('ci-out/tab-' + n + '.png', Buffer.from(r.result.data, 'base64')); };
+ await shot('music'); await tap('.trk'); await sleep(3500);
 let d = await ev('SteadyAudio.debug()'); for (let k = 0; k < 6; k++) { await sleep(200); const e = await ev('SteadyAudio.debug()'); if (e.peak > d.peak) d = e; }
 console.log('AUDIO', JSON.stringify(d)); out.push('AUDIO ' + JSON.stringify(d));
 log(d.ctx === 'running', 'AudioContext running after tap');

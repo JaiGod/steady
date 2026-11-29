@@ -14,6 +14,8 @@ echo "pid=$PID"
 adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
 timeout 300 node ci/cdp-test.mjs; RC=$?; echo "cdp exit $RC"
 adb exec-out screencap -p > ci-out/2-after-test.png
+adb shell input keyevent KEYCODE_HOME; sleep 2; adb exec-out screencap -p > ci-out/3-home-icon.png
+adb shell am start -n org.steady.app/.MainActivity; sleep 3; adb exec-out screencap -p > ci-out/4-relaunch.png
 timeout 30 adb shell dumpsys audio | grep -iE "AudioPlaybackConfiguration|state:started|usage=USAGE_MEDIA" | head -20 > ci-out/audio-players.txt
 timeout 30 adb shell dumpsys gfxinfo org.steady.app | head -40 > ci-out/gfxinfo.txt
 timeout 30 adb logcat -d | grep -E "SteadyJS|chromium|AndroidRuntime|FATAL" > ci-out/logcat.txt
